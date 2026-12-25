@@ -1,13 +1,29 @@
 risingBlock: "LAVA"
-forceTeleport: true
 forceClear: true
 clearActionBar: false
 startingHeight: -64
 heightIncrease: 1
-heightDelay: 5
-gracePeriod: 600
+heightDelay: 5        # seconds between rises
+gracePeriod: 600      # seconds, PvP is off and respawns are on
 borderSize: 200
-finalBorderSize: 50
 startPosition:
   x: 0
   z: 0
+
+lobbyWorld: "world"   # players are sent here when a match ends
+countdownSeconds: 10
+endDelaySeconds: 10   # time to celebrate before going back to the lobby
+deleteFinishedWorlds: true   # delete each match world from disk once it is over
+
+# Damage for players below the lava level (2.0 = one heart)
+belowLava:
+  damage: 2.0
+  intervalTicks: 10
+
+# mode: NONE, LAVA_PEAK, TIME or PLAYERS
+borderShrink:
+  mode: NONE
+  afterSeconds: 1200    # TIME: seconds since the match started
+  playersLeft: 5        # PLAYERS: shrink at this many alive or fewer
+  durationSeconds: 120  # how long the shrink takes
+finalBorderSize: 50
